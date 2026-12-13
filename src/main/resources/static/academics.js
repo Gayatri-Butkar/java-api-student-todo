@@ -97,7 +97,7 @@
         body: JSON.stringify(payload)
       });
       $('attendance-form').reset();
-      $('attendance-date').value = new Date().toISOString().slice(0, 10);
+      $('attendance-date').value = localToday();
       showMessage('attendance-feedback', 'Attendance saved successfully.');
       await loadAcademicData();
     } catch (error) { showMessage('attendance-feedback', error.message); }
@@ -108,8 +108,12 @@
     await loadAcademicData();
   });
 
+  const localToday = () => {
+    const date = new Date();
+    return [date.getFullYear(), String(date.getMonth() + 1).padStart(2, '0'), String(date.getDate()).padStart(2, '0')].join('-');
+  };
   const start = async () => {
-    $('attendance-date').value = new Date().toISOString().slice(0, 10);
+    $('attendance-date').value = localToday();
     try { await fillStudentOptions(); } catch (error) { showMessage('academic-load-error', error.message); }
     await loadAcademicData();
   };
