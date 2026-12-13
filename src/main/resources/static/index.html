@@ -139,6 +139,64 @@
     </section>
   </main>
 
+
+  <section class="container academics-section" aria-labelledby="academics-heading">
+    <div class="section-heading">
+      <div>
+        <h2 id="academics-heading">Academic Overview</h2>
+        <p class="section-note">Track subject results and daily attendance for registered students.</p>
+      </div>
+      <button type="button" id="academic-refresh" class="btn btn-secondary">Refresh overview</button>
+    </div>
+
+    <div class="stats-grid" aria-live="polite">
+      <article class="stat-card"><span>Total students</span><strong id="stat-students">—</strong></article>
+      <article class="stat-card"><span>Marks entries</span><strong id="stat-marks">—</strong></article>
+      <article class="stat-card"><span>Average score</span><strong id="stat-average">—</strong></article>
+      <article class="stat-card"><span>Attendance rate</span><strong id="stat-attendance">—</strong></article>
+    </div>
+
+    <div class="academic-grid">
+      <section class="card">
+        <h2>Record Subject Marks</h2>
+        <p class="section-note">Enter one result per subject for each student. Grade and percentage are calculated automatically.</p>
+        <form id="marks-form">
+          <div class="field"><label for="marks-student">Student</label><select id="marks-student" required><option value="">Choose a student</option></select></div>
+          <div class="field"><label for="marks-subject">Subject</label><input id="marks-subject" maxlength="100" required placeholder="e.g. Java Programming"></div>
+          <div class="field"><label for="marks-max">Maximum marks</label><input id="marks-max" type="number" min="0.01" step="0.01" required placeholder="e.g. 100"></div>
+          <div class="field"><label for="marks-obtained">Marks obtained</label><input id="marks-obtained" type="number" min="0" step="0.01" required placeholder="e.g. 85"></div>
+          <p id="marks-feedback" class="form-message" role="alert" hidden></p>
+          <button class="btn btn-primary" type="submit">Save marks</button>
+        </form>
+      </section>
+
+      <section class="card">
+        <h2>Record Attendance</h2>
+        <p class="section-note">Record each student's attendance once per date.</p>
+        <form id="attendance-form">
+          <div class="field"><label for="attendance-student">Student</label><select id="attendance-student" required><option value="">Choose a student</option></select></div>
+          <div class="field"><label for="attendance-date">Date</label><input id="attendance-date" type="date" required></div>
+          <div class="field"><label for="attendance-status">Status</label><select id="attendance-status" required><option value="PRESENT">Present</option><option value="ABSENT">Absent</option><option value="LATE">Late</option></select></div>
+          <p id="attendance-feedback" class="form-message" role="alert" hidden></p>
+          <button class="btn btn-primary" type="submit">Save attendance</button>
+        </form>
+      </section>
+    </div>
+
+    <section class="card academic-table-card">
+      <div class="list-toolbar"><div><h2>Subject Performance</h2><p class="section-note">Automatically calculated percentages and grades.</p></div></div>
+      <div class="table-wrapper"><table><thead><tr><th>Student</th><th>Subject</th><th>Marks</th><th>Percentage</th><th>Grade</th></tr></thead><tbody id="marks-tbody"></tbody></table></div>
+      <p id="marks-empty" class="empty-state">No marks recorded yet.</p>
+    </section>
+
+    <section class="card academic-table-card">
+      <div class="list-toolbar"><div><h2>Attendance Register</h2><p class="section-note">Present, absent and late entries by date.</p></div></div>
+      <div class="table-wrapper"><table><thead><tr><th>Student</th><th>Date</th><th>Status</th></tr></thead><tbody id="attendance-tbody"></tbody></table></div>
+      <p id="attendance-empty" class="empty-state">No attendance recorded yet.</p>
+    </section>
+    <p id="academic-load-error" class="feedback-banner" role="alert" hidden></p>
+  </section>
+
   <dialog id="delete-dialog" closedby="any" aria-labelledby="delete-dialog-title">
     <h1 id="delete-dialog-title">Delete student?</h1>
     <p id="delete-dialog-body">This action cannot be undone.</p>
