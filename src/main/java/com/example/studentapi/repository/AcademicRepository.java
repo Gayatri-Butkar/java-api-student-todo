@@ -88,7 +88,7 @@ public class AcademicRepository {
                 "SELECT COALESCE(ROUND(AVG(percentage), 2), 0) FROM subject_marks", BigDecimal.class);
         Long attendance = jdbcTemplate.queryForObject("SELECT COUNT(*) FROM attendance_records", Long.class);
         BigDecimal attendanceRate = jdbcTemplate.queryForObject(
-                "SELECT COALESCE(ROUND(100.0 * SUM(CASE WHEN status = 'PRESENT' THEN 1 ELSE 0 END) / NULLIF(COUNT(*), 0), 2), 0) FROM attendance_records",
+                "SELECT COALESCE(ROUND(100.0 * SUM(CASE WHEN status IN ('PRESENT', 'LATE') THEN 1 ELSE 0 END) / NULLIF(COUNT(*), 0), 2), 0) FROM attendance_records",
                 BigDecimal.class);
         return new AcademicSummary(value(students), value(marks), zero(average),
                 value(attendance), zero(attendanceRate));
