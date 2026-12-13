@@ -536,3 +536,24 @@ dialog p {
     transition: none;
   }
 }
+
+
+/* Academic performance dashboard */
+.academics-section { padding-block: 0 3rem; }
+.section-heading { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:1rem; margin-block:1rem; }
+.section-heading h2 { margin:0; font-size:1.35rem; }
+.section-note { color:var(--text-muted); margin:.25rem 0 1rem; font-size:.92rem; }
+.stats-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:1rem; margin-block:1rem 1.5rem; }
+.stat-card { background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:1.1rem 1.25rem; box-shadow:var(--shadow); display:flex; flex-direction:column; gap:.35rem; }
+.stat-card span { color:var(--text-muted); font-size:.9rem; }
+.stat-card strong { font-size:1.7rem; letter-spacing:-.03em; }
+.academic-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1.5rem; align-items:start; margin-block-end:1.5rem; }
+.academic-grid .card h2,.academic-table-card h2 { margin-bottom:.35rem; }
+.academic-grid .field { margin-block-end:.85rem; }
+.academic-grid select { font:inherit; min-height:48px; padding:.65rem .85rem; border:1.5px solid var(--border-strong); border-radius:8px; background:var(--surface); color:var(--text); width:100%; }
+.form-message { color:var(--text-muted); font-size:.9rem; margin:.2rem 0 .8rem; }
+.academic-table-card { margin-block:1.5rem; }
+.academic-table-card .section-note { margin-bottom:0; }
+.academic-table-card .table-wrapper { max-block-size:360px; }
+@media (max-width:760px) { .stats-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } .academic-grid { grid-template-columns:1fr; } }
+@media (max-width:420px) { .stats-grid { grid-template-columns:1fr 1fr; gap:.6rem; } .stat-card { padding:.85rem; } .stat-card strong { font-size:1.35rem; } }
